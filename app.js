@@ -16,24 +16,25 @@ app.get("/", (req, res) => {
 
 const device = []
 
-app.post("/api/phones", (req, res) => {
+app.post("/api/products", (req, res) => {
+    const {productId,name,brand,category,price,currency,inStock,releaseYear,colors,specifications,} = req.body
+    const product = {productId,name,brand,category,price,currency,inStock,releaseYear,colors,specifications,}
 
-    const tech = req.body
-
-    device.push(tech)
+    device.push(product)
     res.json(device)
 })
 
-app.get("/api/phones", (req, res) => {
+app.get("/api/products", (req, res) => {
   res.json(device);
 })
 
-app.delete("/api/phones", (req, res) => {
+app.delete("/api/products", (req, res) => {
     const deleteData = device.splice(1,1)
-    res.json(deleteData);
+    res.json(device);
+    res.json("item deleted successfully");
 });
 
-app.put("/api/phones/:id", (req, res) => {
+app.put("/api/products/:id", (req, res) => {
     const id = Number(req.params.id)
     const updateData = req.body
 
