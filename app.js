@@ -17,8 +17,8 @@ app.get("/", (req, res) => {
 const device = []
 
 app.post("/api/products", (req, res) => {
-    const {productId,name,brand,category,price,currency,inStock,releaseYear,colors,specifications,} = req.body
-    const product = {productId,name,brand,category,price,currency,inStock,releaseYear,colors,specifications,}
+    const {name,brand,category,price,currency,inStock,releaseYear,colors,specifications,} = req.body
+    const product = {id: crypto.randomUUID(),name,brand,category,price,currency,inStock,releaseYear,colors,specifications,}
 
     device.push(product)
     res.json(device)
@@ -34,12 +34,11 @@ app.delete("/api/products", (req, res) => {
     res.json("item deleted successfully");
 });
 
-app.put("/api/products/:id", (req, res) => {
-    const id = Number(req.params.id)
+app.put("/api/products/:index", (req, res) => {
+    const index = Number(req.params.index)
     const updateData = req.body
 
-    device[id] = updateData
-
+    device[index] = updateData
     res.json(device)
 })
 
